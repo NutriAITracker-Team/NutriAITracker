@@ -44,6 +44,11 @@ def create_app() -> FastAPI:
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
+    if settings.ai_provider.lower() == "mock":
+        logger.warning(
+            "AI_PROVIDER=mock: распознавание фото и рекомендации демонстрационные, "
+            "для реального ИИ задайте AI_PROVIDER=openai и AI_API_KEY"
+        )
 
     Path(settings.media_root).mkdir(parents=True, exist_ok=True)
 

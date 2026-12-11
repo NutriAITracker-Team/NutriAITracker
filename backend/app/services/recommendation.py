@@ -74,7 +74,12 @@ def create_recommendation(db: Session, user: User, entry_date) -> tuple[AIRecomm
             completed_at = latest.completed_at
             if completed_at.tzinfo is None:
                 completed_at = completed_at.replace(tzinfo=timezone.utc)
-            if datetime.now(timezone.utc) - completed_at < timedelta(minutes=10):
+            entry_updated = entry.updated_at
+            if entry_updated is not None and entry_updated.tzinfo is None:
+                entry_updated = entry_updated.replace(tzinfo=timezone.utc)
+            entry_changed = entry_updated is not None and entry_updated > completed_at
+            fresh = datetime.now(timezone.utc) - completed_at < timedelta(minutes=10)
+            if fresh and not entry_changed:
                 return latest, False
 
     recommendation = AIRecommendation(

@@ -73,7 +73,10 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.MealViewHolder
             }
             binding.mealName.setText(name);
 
-            String meta = UiUtils.mealTypeLabel(meal.mealType);
+            String meta = UiUtils.mealTypeLabel(
+                    binding.getRoot().getContext(),
+                    meal.mealType
+            );
             if (meal.portionGrams != null) {
                 meta += " · " + UiUtils.formatNumber(meal.portionGrams) + " г";
             }

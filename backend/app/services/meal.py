@@ -9,6 +9,7 @@ from app.models import AIAnalysis, DailyEntry, Meal, User
 from app.schemas import MealOut, NutritionValues
 from app.services.daily import ensure_not_future, get_entry_or_404, get_or_create_entry
 from app.services.storage import (
+    delete_photo,
     media_url,
     read_and_validate_image,
     store_meal_photo,
@@ -124,10 +125,9 @@ def create_photo_meal(db: Session, user: User, entry_date, meal_type: str, photo
     try:
         analyze_meal.delay(str(analysis.id))
     except Exception as exc:
-        analysis.status = "failed"
-        analysis.error_message = "Не удалось поставить задачу в очередь"
-        meal.analysis_status = "failed"
+        db.delete(meal)
         db.commit()
+        delete_photo(relative_path)
         raise AppError("QUEUE_UNAVAILABLE", "Очередь обработки временно недоступна", 503) from exc
 
     return meal, analysis
@@ -173,9 +173,11 @@ def patch_meal(db: Session, user: User, meal_id, data) -> tuple[Meal, DailyEntry
 def delete_meal(db: Session, user: User, meal_id) -> None:
     meal = get_meal_or_404(db, user, meal_id)
     entry = meal.daily_entry
+    photo_path = meal.photo_path
     db.delete(meal)
     db.commit()
     db.refresh(entry)
+    delete_photo(photo_path)
 
 
 def totals_out(entry: DailyEntry) -> NutritionValues:

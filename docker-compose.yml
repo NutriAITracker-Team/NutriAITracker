@@ -1,9 +1,5 @@
-# ============================================================
-#  NutriAI Tracker — инфраструктура для разработки (Этап 1)
-#  Запуск:  docker compose up -d
-#  Остановка: docker compose down
-#  Удалить данные: docker compose down -v  (ОСТОРОЖНО!)
-# ============================================================
+# NutriAI Tracker: PostgreSQL, Redis, backend, Celery, Adminer.
+# Запуск: docker compose up -d. Удалить данные: docker compose down -v.
 
 name: nutriai
 
@@ -40,7 +36,6 @@ x-backend-common: &backend-common
     - nutriai-network
 
 services:
-  # ---------- PostgreSQL ----------
   postgres:
     image: postgres:16-alpine
     container_name: nutriai-postgres
@@ -74,7 +69,6 @@ services:
     networks:
       - nutriai-network
 
-  # ---------- Redis (брокер Celery) ----------
   redis:
     image: redis:7-alpine
     container_name: nutriai-redis
@@ -99,7 +93,6 @@ services:
     networks:
       - nutriai-network
 
-  # ---------- Adminer: веб-клиент для просмотра БД ----------
   adminer:
     image: adminer:4
     container_name: nutriai-adminer
@@ -114,7 +107,6 @@ services:
     networks:
       - nutriai-network
 
-  # ---------- FastAPI backend ----------
   backend:
     <<: *backend-common
     container_name: nutriai-backend
@@ -129,7 +121,6 @@ services:
       retries: 5
       start_period: 20s
 
-  # ---------- Celery worker: фоновый анализ фото и ИИ-рекомендации ----------
   celery-worker:
     <<: *backend-common
     container_name: nutriai-celery

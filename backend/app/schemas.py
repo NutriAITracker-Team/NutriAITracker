@@ -13,9 +13,7 @@ class ORMModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ------------------------------------------------------------
 # Авторизация
-# ------------------------------------------------------------
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=72)
@@ -71,9 +69,7 @@ class UserMe(BaseModel):
     profile_complete: bool
 
 
-# ------------------------------------------------------------
 # Цели
-# ------------------------------------------------------------
 class GoalMacros(BaseModel):
     protein_pct: float
     fat_pct: float
@@ -102,9 +98,7 @@ class GoalUpdate(BaseModel):
     goal_code: str = Field(min_length=1, max_length=32)
 
 
-# ------------------------------------------------------------
 # Профиль и норма
-# ------------------------------------------------------------
 class ProfileUpsert(BaseModel):
     age: int = Field(ge=1, le=120)
     height_cm: float = Field(ge=30, le=300)
@@ -161,9 +155,7 @@ class ProfileOut(BaseModel):
     updated_at: datetime
 
 
-# ------------------------------------------------------------
 # Дневные записи
-# ------------------------------------------------------------
 class DailyEntryUpsert(BaseModel):
     weight_kg: float | None = Field(default=None, ge=2, le=500)
     steps: int | None = Field(default=None, ge=0)
@@ -271,9 +263,7 @@ class DailySummaryOut(BaseModel):
     snack_allowed: bool
 
 
-# ------------------------------------------------------------
 # Блюда
-# ------------------------------------------------------------
 class MealManualCreate(BaseModel):
     meal_type: MealType
     name: str = Field(min_length=1, max_length=255)
@@ -339,9 +329,7 @@ class MealPatchOut(BaseModel):
     daily_totals: NutritionValues
 
 
-# ------------------------------------------------------------
 # Рекомендации
-# ------------------------------------------------------------
 class RecipeOut(BaseModel):
     title: str = ""
     description: str | None = None
@@ -389,9 +377,7 @@ class RecommendationListOut(BaseModel):
     items: list[RecommendationListItem]
 
 
-# ------------------------------------------------------------
 # Автомат перекусов
-# ------------------------------------------------------------
 class SnackRequestIn(BaseModel):
     device_id: str | None = Field(default=None, max_length=100)
 
@@ -407,9 +393,7 @@ class SnackResponse(BaseModel):
     checked_at: datetime
 
 
-# ------------------------------------------------------------
 # Статистика
-# ------------------------------------------------------------
 class CalendarDay(BaseModel):
     date: date
     is_filled: bool

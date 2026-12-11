@@ -12,6 +12,7 @@ from app.core.security import (
     create_refresh_token,
     decode_token,
     hash_password,
+    is_token_revoked,
     verify_password,
 )
 from app.models import User
@@ -102,4 +103,11 @@ def refresh_session(db: Session, refresh_token: str) -> TokenResponse:
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise AppError("TOKEN_INVALID", "Пользователь не найден или отключён", 401)
+    if is_token_revoked(payload.get("iat"), user.tokens_valid_after):
+        raise AppError("TOKEN_INVALID", "Сессия завершена, войдите заново", 401)
     return _token_response(user)
+
+
+def logout_user(db: Session, user: User) -> None:
+    user.tokens_valid_after = datetime.now(timezone.utc)
+    db.commit()

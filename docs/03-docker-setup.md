@@ -46,8 +46,7 @@ Docker Desktop в Windows использует WSL 2. Виртуализация
 
 ### Если Docker Desktop уже установлен
 
-На этом компьютере Docker Desktop установлен, но, судя по проверке,
-интеграция с WSL ещё не включена. Сделайте так:
+Проверьте, что включена интеграция с WSL:
 
 1. Запустите **Docker Desktop** из меню «Пуск».
 2. Дождитесь статуса **Engine running** в левом нижнем углу.
@@ -73,7 +72,7 @@ Docker Desktop в Windows использует WSL 2. Виртуализация
 в папку проекта:
 
 ```powershell
-cd "C:\Users\Дмитрий\Desktop\4kurs\NutriAI"
+cd "C:\путь\к\NutriAI"
 ```
 
 Дальше все команды `docker compose ...` выполняйте там.
@@ -123,13 +122,13 @@ wsl -l -v
 В WSL:
 
 ```bash
-cd "/mnt/c/Users/Дмитрий/Desktop/4kurs/NutriAI"
+cd "/mnt/c/путь/к/NutriAI"
 ```
 
 В PowerShell:
 
 ```powershell
-cd "C:\Users\Дмитрий\Desktop\4kurs\NutriAI"
+cd "C:\путь\к\NutriAI"
 ```
 
 Проверьте, что файлы на месте:

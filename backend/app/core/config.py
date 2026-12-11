@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     media_root: str = "/app/media"
     max_upload_mb: int = 10
     cors_origins: str = "*"
+    trust_proxy_headers: bool = False
 
     ai_provider: str = "mock"
     ai_api_key: str = ""

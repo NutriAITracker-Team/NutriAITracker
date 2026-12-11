@@ -5,7 +5,12 @@ from app.db import get_db
 from app.deps import get_current_user
 from app.models import User
 from app.schemas import LoginRequest, RefreshRequest, RegisterRequest, TokenResponse
-from app.services.auth import authenticate_user, refresh_session, register_user
+from app.services.auth import (
+    authenticate_user,
+    logout_user,
+    refresh_session,
+    register_user,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -26,7 +31,9 @@ def refresh(data: RefreshRequest, db: Session = Depends(get_db)) -> TokenRespons
 
 
 @router.post("/logout", status_code=204)
-def logout(current_user: User = Depends(get_current_user)) -> Response:
-    # JWT stateless: клиент просто удаляет токены. Эндпоинт нужен,
-    # чтобы мобильное приложение могло явно завершить сессию.
+def logout(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Response:
+    logout_user(db, current_user)
     return Response(status_code=204)

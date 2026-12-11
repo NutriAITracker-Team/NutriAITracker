@@ -270,7 +270,7 @@ public class AddFoodActivity extends AppCompatActivity {
 
         String message = name + "\n" + calories;
         if (meal.needsReview) {
-            message += "\n\nИИ не очень уверен в результате. Проверьте данные.";
+            message += "\n\n" + getString(R.string.photo_low_confidence);
         }
 
         new MaterialAlertDialogBuilder(this)
@@ -436,7 +436,6 @@ public class AddFoodActivity extends AppCompatActivity {
                 }
             }
         } catch (Exception ignored) {
-            // Ниже подставим имя по умолчанию.
         }
 
         if (name == null || name.isEmpty()) {

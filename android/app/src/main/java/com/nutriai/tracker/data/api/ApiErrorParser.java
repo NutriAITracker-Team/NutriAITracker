@@ -31,7 +31,6 @@ public final class ApiErrorParser {
                 }
             }
         } catch (Exception ignored) {
-            // Ниже вернём сообщение по HTTP-коду.
         }
 
         switch (response.code()) {

@@ -35,6 +35,14 @@ public final class TokenAuthenticator implements Authenticator {
         }
 
         synchronized (session) {
+            String currentToken = session.getAccessToken();
+            String sentToken = response.request().header("Authorization");
+            if (currentToken != null && !sentToken.equals("Bearer " + currentToken)) {
+                return response.request().newBuilder()
+                        .header("Authorization", "Bearer " + currentToken)
+                        .build();
+            }
+
             String refresh = session.getRefreshToken();
             if (refresh == null || refresh.isEmpty()) {
                 return null;

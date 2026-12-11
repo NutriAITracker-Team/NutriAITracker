@@ -40,6 +40,9 @@ import retrofit2.Response;
 
 public class DashboardFragment extends Fragment {
 
+    private static final String STATE_SELECTED_DATE = "selected_date";
+    private static final String STATE_DISPLAYED_MONTH = "displayed_month";
+
     private FragmentDashboardBinding binding;
     private MealAdapter mealAdapter;
     private LocalDate selectedDate = DateUtils.today();
@@ -59,6 +62,17 @@ public class DashboardFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        if (savedInstanceState != null) {
+            String savedDate = savedInstanceState.getString(STATE_SELECTED_DATE);
+            String savedMonth = savedInstanceState.getString(STATE_DISPLAYED_MONTH);
+            if (savedDate != null) {
+                selectedDate = DateUtils.parse(savedDate);
+            }
+            if (savedMonth != null) {
+                displayedMonth = YearMonth.parse(savedMonth);
+            }
+        }
 
         binding.calendarMonthText.setText(DateUtils.monthTitle(displayedMonth));
         binding.prevMonthButton.setOnClickListener(v -> changeMonth(-1));
@@ -82,6 +96,13 @@ public class DashboardFragment extends Fragment {
         if (binding != null) {
             loadDay();
         }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_SELECTED_DATE, DateUtils.api(selectedDate));
+        outState.putString(STATE_DISPLAYED_MONTH, displayedMonth.toString());
     }
 
     @Override
@@ -523,7 +544,7 @@ public class DashboardFragment extends Fragment {
 
     private void checkSnack() {
         ApiClient.get(requireContext()).service()
-                .snackRequest(new ApiModels.SnackRequest("android-app"))
+                .snackStatus()
                 .enqueue(new Callback<>() {
                     @Override
                     public void onResponse(Call<ApiModels.SnackResponse> call,

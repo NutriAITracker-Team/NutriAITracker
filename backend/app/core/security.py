@@ -42,6 +42,14 @@ def create_refresh_token(user) -> str:
     return _create_token(user, "refresh", timedelta(days=settings.refresh_token_days))
 
 
+def is_token_revoked(issued_at: int | None, valid_after: datetime | None) -> bool:
+    if issued_at is None or valid_after is None:
+        return False
+    if valid_after.tzinfo is None:
+        valid_after = valid_after.replace(tzinfo=timezone.utc)
+    return int(issued_at) < int(valid_after.timestamp())
+
+
 def decode_token(token: str, expected_type: str) -> dict:
     try:
         payload = jwt.decode(

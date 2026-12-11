@@ -28,14 +28,14 @@
 Откройте PowerShell в папке проекта:
 
 ```powershell
-cd "C:\Users\Дмитрий\Desktop\4kurs\NutriAI"
+cd "C:\путь\к\NutriAI"
 docker compose up -d --build
 ```
 
 Если вы работаете в WSL и Docker-интеграция включена:
 
 ```bash
-cd "/mnt/c/Users/Дмитрий/Desktop/4kurs/NutriAI"
+cd "/mnt/c/путь/к/NutriAI"
 docker compose up -d --build
 ```
 

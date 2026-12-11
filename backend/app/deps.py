@@ -4,8 +4,9 @@ from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.errors import AppError
-from app.core.security import decode_token
+from app.core.security import decode_token, is_token_revoked
 from app.db import get_db
 from app.models import User
 
@@ -28,13 +29,16 @@ def get_current_user(
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise AppError("TOKEN_INVALID", "Пользователь не найден или отключён", 401)
+    if is_token_revoked(payload.get("iat"), user.tokens_valid_after):
+        raise AppError("TOKEN_INVALID", "Сессия завершена, войдите заново", 401)
     return user
 
 
 def get_client_ip(request: Request) -> str | None:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()[:45]
+    if settings.trust_proxy_headers:
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            return forwarded.split(",")[0].strip()[:45]
     if request.client is not None:
         return request.client.host[:45]
     return None

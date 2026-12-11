@@ -1,16 +1,12 @@
-# Этап 3. Android-приложение NutriAI Tracker
+# Android-приложение NutriAI Tracker
 
-Этот документ — пошаговая инструкция для новичка: как установить Android Studio,
-открыть готовый проект, настроить адрес backend, запустить эмулятор и проверить
+Этот документ — пошаговая инструкция: как установить Android Studio,
+открыть проект, настроить адрес backend, запустить эмулятор и проверить
 основные сценарии.
 
-> Проверочная сборка уже выполнена: `assembleDebug` и `lintDebug` проходят
-> на JDK 17 и Android SDK 35. Готовый debug APK лежит в
-> `android/app/build/outputs/apk/debug/app-debug.apk`.
->
-> В Android Studio осталось открыть проект, запустить эмулятор и визуально
-> проверить экраны и сценарии. Если Android Studio попросит выбрать Gradle JDK,
-> укажите встроенный JDK 17 или 21.
+> Для сборки нужны JDK 17 и Android SDK 35. APK в репозиторий не входит:
+> соберите его командой `gradlew.bat assembleDebug`. Если Android Studio
+> попросит выбрать Gradle JDK, укажите встроенный JDK 17 или 21.
 
 ---
 
@@ -45,24 +41,15 @@
 - запрашивать ИИ-рекомендации и смотреть рецепты;
 - проверять, разрешён ли перекус (тот же эндпоинт, что использует Raspberry Pi).
 
-### Проверочная сборка
-
-Сборка уже выполнена в окружении с JDK 17 и Android SDK 35:
-
-```text
-assembleDebug — успешно
-lintDebug     — успешно
-APK           — android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-Повторить сборку можно в терминале Android Studio, если `JAVA_HOME` указывает
-на JDK 17 или 21:
+### Сборка
 
 ```powershell
-cd "C:\Users\Дмитрий\Desktop\4kurs\NutriAI\android"
+cd "C:\путь\к\NutriAI\android"
 gradlew.bat assembleDebug
 gradlew.bat lintDebug
 ```
+
+APK появится в `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ---
 
@@ -147,7 +134,7 @@ Docker Desktop уже нужен для backend — он у вас уже нас
 Укажите папку:
 
 ```text
-C:\Users\Дмитрий\Desktop\4kurs\NutriAI\android
+C:\путь\к\NutriAI\android
 ```
 
 Важно: открывать нужно именно папку `android`, а не корень `NutriAI`.
@@ -200,7 +187,7 @@ NUTRIAI_API_BASE_URL=http://192.168.1.50:8000/api/v1/
 Перед запуском приложения поднимите сервер. В PowerShell из корня проекта:
 
 ```powershell
-cd "C:\Users\Дмитрий\Desktop\4kurs\NutriAI"
+cd "C:\путь\к\NutriAI"
 docker compose up -d --build
 docker compose ps
 curl.exe http://localhost:8000/health
@@ -403,7 +390,7 @@ android\app\build\outputs\apk\debug\app-debug.apk
 
 ---
 
-## 14. Что проверить перед Этапом 4
+## 14. Что проверить
 
 1. Регистрация и вход работают.
 2. Профиль сохраняется, норма отображается.
@@ -413,4 +400,4 @@ android\app\build\outputs\apk\debug\app-debug.apk
 6. Рекомендации генерируются.
 7. Кнопка «Проверить перекус» показывает разрешение/запрет.
 
-После этого можно переходить к Этапу 4 — эмулятору Raspberry Pi.
+Автомат перекусов описан в [06-raspberry.md](06-raspberry.md).

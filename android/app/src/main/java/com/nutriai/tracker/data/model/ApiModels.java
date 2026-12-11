@@ -15,9 +15,7 @@ public final class ApiModels {
     private ApiModels() {
     }
 
-    // ------------------------------------------------------------
     // Авторизация и пользователь
-    // ------------------------------------------------------------
 
     public static class LoginRequest {
         public String email;
@@ -85,9 +83,7 @@ public final class ApiModels {
         public boolean profileComplete;
     }
 
-    // ------------------------------------------------------------
     // Цели, профиль, норма
-    // ------------------------------------------------------------
 
     public static class Goal {
         public int id;
@@ -168,9 +164,7 @@ public final class ApiModels {
         public String calculatedAt;
     }
 
-    // ------------------------------------------------------------
     // Дневные записи
-    // ------------------------------------------------------------
 
     public static class NutritionValues {
         public double calories;
@@ -271,9 +265,7 @@ public final class ApiModels {
         public List<DailyEntryListItem> items;
     }
 
-    // ------------------------------------------------------------
     // Блюда
-    // ------------------------------------------------------------
 
     public static class Meal {
         public String id;
@@ -359,9 +351,7 @@ public final class ApiModels {
         public int estimatedSeconds;
     }
 
-    // ------------------------------------------------------------
     // Рекомендации
-    // ------------------------------------------------------------
 
     public static class RecommendationAccepted {
         @SerializedName("recommendation_id")
@@ -415,18 +405,7 @@ public final class ApiModels {
         public List<RecommendationShort> items;
     }
 
-    // ------------------------------------------------------------
     // Перекус и статистика
-    // ------------------------------------------------------------
-
-    public static class SnackRequest {
-        @SerializedName("device_id")
-        public String deviceId;
-
-        public SnackRequest(String deviceId) {
-            this.deviceId = deviceId;
-        }
-    }
 
     public static class SnackResponse {
         public boolean allowed;

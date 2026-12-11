@@ -51,6 +51,9 @@ public interface ApiService {
     @GET("profile/norm")
     Call<ApiModels.Norm> getNorm();
 
+    @DELETE("profile/goal")
+    Call<ApiModels.Profile> deleteGoal();
+
     // Дневные записи
     @GET("daily-entries")
     Call<ApiModels.DailyEntryListResponse> listEntries(
@@ -113,9 +116,6 @@ public interface ApiService {
     // Перекус
     @GET("snack/status")
     Call<ApiModels.SnackResponse> snackStatus();
-
-    @POST("snack/requests")
-    Call<ApiModels.SnackResponse> snackRequest(@Body ApiModels.SnackRequest body);
 
     // Статистика
     @GET("stats/calendar")

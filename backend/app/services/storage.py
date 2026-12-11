@@ -67,3 +67,16 @@ def mime_for_path(path: str) -> str:
 
 def absolute_media_path(relative_path: str) -> Path:
     return Path(settings.media_root) / relative_path
+
+
+def delete_photo(relative_path: str | None) -> None:
+    if not relative_path:
+        return
+    path = absolute_media_path(relative_path).resolve()
+    media_root = Path(settings.media_root).resolve()
+    if media_root not in path.parents:
+        return
+    try:
+        path.unlink()
+    except FileNotFoundError:
+        pass

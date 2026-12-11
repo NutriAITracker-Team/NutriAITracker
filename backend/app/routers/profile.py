@@ -8,6 +8,7 @@ from app.schemas import GoalUpdate, NormResponse, ProfileOut, ProfilePatch, Prof
 from app.services.nutrition import now_local
 from app.services.profile import (
     build_profile_out,
+    clear_goal,
     get_profile_or_404,
     norm_response,
     patch_profile,
@@ -63,4 +64,13 @@ def update_goal(
     db: Session = Depends(get_db),
 ) -> ProfileOut:
     profile = set_goal(db, current_user, data.goal_code)
+    return build_profile_out(db, profile)
+
+
+@router.delete("/goal", response_model=ProfileOut)
+def remove_goal(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ProfileOut:
+    profile = clear_goal(db, current_user)
     return build_profile_out(db, profile)

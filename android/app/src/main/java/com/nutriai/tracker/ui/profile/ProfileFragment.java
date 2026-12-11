@@ -285,8 +285,12 @@ public class ProfileFragment extends Fragment {
                         }
                         setLoading(false);
                         if (response.isSuccessful() && response.body() != null) {
-                            bindProfile(response.body());
-                            UiUtils.toast(requireContext(), getString(R.string.profile_saved));
+                            if (request.goalCode == null) {
+                                clearGoal();
+                            } else {
+                                bindProfile(response.body());
+                                UiUtils.toast(requireContext(), getString(R.string.profile_saved));
+                            }
                         } else if (response.code() == 401) {
                             forceLogout();
                         } else {
@@ -374,6 +378,38 @@ public class ProfileFragment extends Fragment {
         binding.goalSpinner.setSelection(0);
     }
 
+    private void clearGoal() {
+        ApiClient.get(requireContext()).service()
+                .deleteGoal()
+                .enqueue(new Callback<>() {
+                    @Override
+                    public void onResponse(Call<ApiModels.Profile> call,
+                                           Response<ApiModels.Profile> response) {
+                        if (binding == null) {
+                            return;
+                        }
+                        if (response.isSuccessful() && response.body() != null) {
+                            bindProfile(response.body());
+                            UiUtils.toast(requireContext(), getString(R.string.profile_saved));
+                        } else if (response.code() == 401) {
+                            forceLogout();
+                        } else {
+                            UiUtils.showError(binding.errorText,
+                                    ApiErrorParser.message(response));
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<ApiModels.Profile> call, Throwable throwable) {
+                        if (binding == null) {
+                            return;
+                        }
+                        UiUtils.showError(binding.errorText,
+                                getString(R.string.error_network));
+                    }
+                });
+    }
+
     private void confirmLogout() {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.logout)
@@ -384,6 +420,23 @@ public class ProfileFragment extends Fragment {
     }
 
     private void logout() {
+        ApiClient.get(requireContext()).service().logout().enqueue(new Callback<>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                finishLogout();
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable throwable) {
+                finishLogout();
+            }
+        });
+    }
+
+    private void finishLogout() {
+        if (getContext() == null) {
+            return;
+        }
         SessionManager.getInstance(requireContext()).clear();
         Intent intent = new Intent(requireContext(), AuthActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

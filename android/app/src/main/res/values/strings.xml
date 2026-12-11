@@ -155,4 +155,11 @@
     <string name="recommendation_status_failed">Ошибка</string>
     <string name="recommendation_status_completed">Готово</string>
     <string name="recipe_calories">%1$s ккал · Б %2$s · Ж %3$s · У %4$s</string>
+
+    <string name="meal_type_breakfast">Завтрак</string>
+    <string name="meal_type_lunch">Обед</string>
+    <string name="meal_type_dinner">Ужин</string>
+    <string name="meal_type_snack">Перекус</string>
+    <string name="meal_type_other">Приём пищи</string>
+    <string name="photo_low_confidence">ИИ не очень уверен в результате. Проверьте данные.</string>
 </resources>

@@ -7,10 +7,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.progressindicator.LinearProgressIndicator;
+import com.nutriai.tracker.R;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
-import java.util.Locale;
 
 public final class UiUtils {
 
@@ -54,7 +54,7 @@ public final class UiUtils {
     public static String formatNumber(double value) {
         DecimalFormat format = new DecimalFormat(
                 "0.#",
-                DecimalFormatSymbols.getInstance(Locale.US)
+                DecimalFormatSymbols.getInstance()
         );
         return format.format(value);
     }
@@ -85,19 +85,19 @@ public final class UiUtils {
         indicator.setVisibility(loading ? View.VISIBLE : View.GONE);
     }
 
-    public static String mealTypeLabel(String mealType) {
+    public static String mealTypeLabel(Context context, String mealType) {
         if ("breakfast".equals(mealType)) {
-            return "Завтрак";
+            return context.getString(R.string.meal_type_breakfast);
         }
         if ("lunch".equals(mealType)) {
-            return "Обед";
+            return context.getString(R.string.meal_type_lunch);
         }
         if ("dinner".equals(mealType)) {
-            return "Ужин";
+            return context.getString(R.string.meal_type_dinner);
         }
         if ("snack".equals(mealType)) {
-            return "Перекус";
+            return context.getString(R.string.meal_type_snack);
         }
-        return "Приём пищи";
+        return context.getString(R.string.meal_type_other);
     }
 }

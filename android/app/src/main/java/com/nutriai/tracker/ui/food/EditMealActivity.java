@@ -123,7 +123,7 @@ public class EditMealActivity extends AppCompatActivity {
 
     private String statusText(ApiModels.Meal value) {
         StringBuilder builder = new StringBuilder();
-        builder.append(UiUtils.mealTypeLabel(value.mealType));
+        builder.append(UiUtils.mealTypeLabel(this, value.mealType));
 
         if ("pending".equals(value.analysisStatus)) {
             builder.append(" · ").append(getString(R.string.meal_status_pending));

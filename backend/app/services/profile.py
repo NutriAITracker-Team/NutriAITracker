@@ -90,8 +90,8 @@ def upsert_profile(db: Session, user: User, data: ProfileUpsert) -> Profile:
     profile.lifestyle = data.lifestyle
     profile.target_weight_kg = data.target_weight_kg
 
-    if data.goal_code is not None:
-        profile.goal_id = resolve_goal(db, data.goal_code).id
+    if "goal_code" in data.model_fields_set:
+        profile.goal_id = resolve_goal(db, data.goal_code).id if data.goal_code else None
 
     db.commit()
     db.refresh(profile)
@@ -106,8 +106,7 @@ def patch_profile(db: Session, user: User, data: ProfilePatch) -> Profile:
 
     for field, value in fields.items():
         if field == "goal_code":
-            if value is not None:
-                profile.goal_id = resolve_goal(db, value).id
+            profile.goal_id = resolve_goal(db, value).id if value else None
         else:
             setattr(profile, field, value)
 
@@ -124,6 +123,14 @@ def set_goal(db: Session, user: User, goal_code: str) -> Profile:
     db.commit()
     db.refresh(profile)
     recalculate_today_entry_norm(db, profile)
+    db.refresh(profile)
+    return profile
+
+
+def clear_goal(db: Session, user: User) -> Profile:
+    profile = get_profile_or_404(db, user)
+    profile.goal_id = None
+    db.commit()
     db.refresh(profile)
     return profile
 
