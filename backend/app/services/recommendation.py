@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.core.errors import AppError
 from app.models import AIRecommendation, DailyEntry, User
 from app.schemas import RecommendationContent, RecommendationOut
-from app.services.daily import get_entry_or_404
+from app.services.daily import get_entry, get_entry_or_404
 from app.services.nutrition import balance_snapshot, is_profile_complete, missing_profile_fields
 from app.services.profile import get_profile
 
@@ -48,7 +48,7 @@ def list_recommendations(db: Session, user: User, entry_date) -> list[AIRecommen
 
 
 def create_recommendation(db: Session, user: User, entry_date) -> tuple[AIRecommendation, bool]:
-    entry = get_entry_or_404(db, user, entry_date)
+    entry = get_entry(db, user, entry_date)
     profile = get_profile(db, user)
     if not is_profile_complete(profile):
         raise AppError(
@@ -56,6 +56,13 @@ def create_recommendation(db: Session, user: User, entry_date) -> tuple[AIRecomm
             "Сначала заполните профиль и выберите цель",
             409,
             details={"missing": missing_profile_fields(profile)},
+        )
+
+    if entry is None:
+        raise AppError(
+            "INSUFFICIENT_DATA",
+            "Добавьте хотя бы один приём пищи, чтобы ИИ смог дать рекомендации",
+            409,
         )
 
     completed_meals = [meal for meal in entry.meals if meal.analysis_status == "completed"]

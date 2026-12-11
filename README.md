@@ -28,6 +28,7 @@
 | `android/` | Android-приложение на Java (Retrofit, JWT, загрузка фото) |
 | `raspberry/` | Эмулятор автомата перекусов: GUI, headless, GPIO |
 | `docs/` | Архитектура, REST API, автомат перекусов |
+| `.github/` | CI: тесты backend и модуля, сборка APK |
 
 ---
 
@@ -40,6 +41,7 @@
 - Рекомендации по питанию, активности и рецепты с учётом цели и баланса КБЖУ.
 - Автомат перекусов: виртуальный интерфейс, headless-режим и GPIO для Raspberry Pi.
 - Docker Compose: PostgreSQL, Redis, backend, Celery-воркер, Adminer.
+- Тесты: pytest для backend (включая API на реальной PostgreSQL) и модуля Raspberry Pi; CI на GitHub Actions, сборка APK публикуется артефактом.
 
 ---
 

@@ -8,6 +8,8 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.pytest-media/
+pytest-cache-files-*/
 .mypy_cache/
 .ruff_cache/
 

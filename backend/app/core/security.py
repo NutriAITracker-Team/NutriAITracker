@@ -27,8 +27,8 @@ def _create_token(user, token_type: str, expires_delta: timedelta) -> str:
         "email": user.email,
         "role": user.role,
         "type": token_type,
-        "iat": int(now.timestamp()),
-        "exp": int((now + expires_delta).timestamp()),
+        "iat": now.timestamp(),
+        "exp": (now + expires_delta).timestamp(),
         "jti": str(uuid.uuid4()),
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
@@ -47,7 +47,7 @@ def is_token_revoked(issued_at: int | None, valid_after: datetime | None) -> boo
         return False
     if valid_after.tzinfo is None:
         valid_after = valid_after.replace(tzinfo=timezone.utc)
-    return int(issued_at) < int(valid_after.timestamp())
+    return float(issued_at) < valid_after.timestamp()
 
 
 def decode_token(token: str, expected_type: str) -> dict:
