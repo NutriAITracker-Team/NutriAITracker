@@ -27,49 +27,7 @@
 | `db/init/` | SQL-схема PostgreSQL и стартовые данные (цели) |
 | `android/` | Android-приложение на Java (Retrofit, JWT, загрузка фото) |
 | `raspberry/` | Эмулятор автомата перекусов: GUI, headless, GPIO |
-| `docs/` | Архитектура, API, Docker, backend, Android, Raspberry Pi |
-
----
-
-### Быстрый старт
-
-Нужен Docker Desktop.
-
-```powershell
-Copy-Item .env.example .env
-docker compose up -d --build
-```
-
-| Что | Адрес |
-|---|---|
-| Swagger UI | <http://localhost:8000/docs> |
-| Health-check | <http://localhost:8000/health> |
-
-**Android.** Откройте в Android Studio папку `android` и запустите конфигурацию `app`. Адрес backend для эмулятора задан в `android/gradle.properties` (`http://10.0.2.2:8000/api/v1/`). Для реального телефона замените его на IP компьютера.
-
-**Raspberry Pi.** Заполните `raspberry/.env` (email и пароль пользователя, адрес backend) и запустите:
-
-```powershell
-pip install -r raspberry\requirements.txt
-python raspberry\snack_machine.py
-```
-
-Проверка без графики: `python raspberry\snack_machine.py --headless --status`.
-
----
-
-### Настройка ИИ
-
-По умолчанию `AI_PROVIDER=mock` — распознавание и рекомендации демонстрационные, без обращения к внешнему сервису. Для реального ИИ укажите в `.env`:
-
-```dotenv
-AI_PROVIDER=openai
-AI_API_KEY=ваш_ключ
-AI_BASE_URL=https://api.openai.com/v1
-AI_MODEL=gpt-4o-mini
-```
-
-Подойдёт любой OpenAI-совместимый провайдер с поддержкой изображений.
+| `docs/` | Архитектура, REST API, автомат перекусов |
 
 ---
 
@@ -83,15 +41,10 @@ AI_MODEL=gpt-4o-mini
 - Автомат перекусов: виртуальный интерфейс, headless-режим и GPIO для Raspberry Pi.
 - Docker Compose: PostgreSQL, Redis, backend, Celery-воркер, Adminer.
 
-Ограничения текущей версии: локально используется HTTP, токены хранятся в `SharedPreferences`, нет push-уведомлений и экспорта в PDF/CSV.
-
 ---
 
 ### Документация
 
 - [`docs/01-architecture.md`](docs/01-architecture.md) — архитектура и схема БД.
 - [`docs/02-api.md`](docs/02-api.md) — REST API.
-- [`docs/03-docker-setup.md`](docs/03-docker-setup.md) — запуск через Docker.
-- [`docs/04-backend.md`](docs/04-backend.md) — backend, ИИ, Celery.
-- [`docs/05-android.md`](docs/05-android.md) — Android-приложение.
-- [`docs/06-raspberry.md`](docs/06-raspberry.md) — автомат перекусов.
+- [`docs/03-raspberry.md`](docs/03-raspberry.md) — автомат перекусов.

@@ -1,4 +1,4 @@
-# REST API NutriAI Tracker (этапы 1–2)
+# REST API NutriAI Tracker
 
 Контракт API для мобильного приложения и эмулятора Raspberry Pi.
 Backend реализован на FastAPI в папке `backend/`; Swagger UI доступен по адресу

@@ -35,26 +35,6 @@ Raspberry Pi — GPIO.
 
 Причины отказа: `LIMIT_EXCEEDED`, `PROFILE_INCOMPLETE`, `NO_NORM`.
 
-## Запуск
-
-```powershell
-pip install -r raspberry\requirements.txt
-Copy-Item raspberry\.env.example raspberry\.env
-# заполните NUTRIAI_EMAIL и NUTRIAI_PASSWORD
-
-python raspberry\snack_machine.py
-```
-
-Без графики:
-
-```bash
-python raspberry/snack_machine.py --headless --status
-python raspberry/snack_machine.py --headless --once
-```
-
-Коды возврата `--once`: `0` — разрешено, `1` — запрещено, `2` — ошибка
-связи или настроек.
-
 ## GPIO
 
 | Элемент | Пин по умолчанию |
