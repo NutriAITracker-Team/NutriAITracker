@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="meal_type_labels">
+        <item>Завтрак</item>
+        <item>Обед</item>
+        <item>Ужин</item>
+        <item>Перекус</item>
+    </string-array>
+
+    <string-array name="meal_type_values">
+        <item>breakfast</item>
+        <item>lunch</item>
+        <item>dinner</item>
+        <item>snack</item>
+    </string-array>
+
+    <string-array name="weekday_labels">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Вс</item>
+    </string-array>
+
+    <string-array name="lifestyle_labels">
+        <item>Сидячий</item>
+        <item>Лёгкая активность</item>
+        <item>Умеренная активность</item>
+        <item>Высокая активность</item>
+        <item>Очень высокая активность</item>
+    </string-array>
+
+    <string-array name="lifestyle_values">
+        <item>sedentary</item>
+        <item>light</item>
+        <item>moderate</item>
+        <item>active</item>
+        <item>very_active</item>
+    </string-array>
+
+    <string-array name="sex_labels">
+        <item>Не указан</item>
+        <item>Мужской</item>
+        <item>Женский</item>
+    </string-array>
+</resources>

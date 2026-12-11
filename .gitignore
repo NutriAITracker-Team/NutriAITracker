@@ -1,0 +1,32 @@
+# Секреты и локальные настройки
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Android / Java
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+
+# Загруженные фотографии еды (локальное хранилище MVP)
+media/
+uploads/
+
+# Логи и временные файлы
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Результаты сборки Docker (если появятся)
+*.tar
